@@ -53,6 +53,15 @@ Yes. See costs per project, create Cloud Budgets with alerts, and use the emerge
 **Is it an official Google app?**
 No. FireAdmin is an independent app by Smartrix Labs and is not affiliated with Google or Firebase.
 
+
+## Guides
+
+- [How to Avoid Surprise Firebase Bills: Budgets and Usage Checks](https://smartrixlabs.github.io/fireadmin/guides/avoid-surprise-firebase-bills.html)
+- [Export and Back Up Firestore Data to JSON, CSV or Excel](https://smartrixlabs.github.io/fireadmin/guides/export-firestore-json-csv-excel.html)
+- [Manage Firebase Storage Files from Your Android Phone](https://smartrixlabs.github.io/fireadmin/guides/firebase-storage-files-on-android.html)
+- [Query Firestore on Mobile: Query Builder and Quick Search](https://smartrixlabs.github.io/fireadmin/guides/firestore-query-builder-mobile.html)
+- [How to Manage Firestore from an Android Phone (Free Guide)](https://smartrixlabs.github.io/fireadmin/guides/manage-firestore-from-android.html)
+
 ---
 
 **Keywords:** firebase admin app, firestore manager android, firebase mobile app, firestore console android, firebase console app, google cloud billing app, firestore editor
