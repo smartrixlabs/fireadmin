@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query Firestore on Mobile: Query Builder and Quick Search</title>
+<meta name="description" content="How to run Firestore queries from your phone: filters, operators, order and limit, plain-text queries, saved queries and global search with FireAdmin.">
+<meta name="keywords" content="firestore query android, firestore query builder, query firestore on phone, firestore where in, firestore saved queries, firestore global search, firebase admin app">
+<link rel="canonical" href="https://smartrixlabs.github.io/fireadmin/guides/firestore-query-builder-mobile.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Query Firestore on Mobile: Query Builder and Quick Search"><meta property="og:description" content="How to run Firestore queries from your phone: filters, operators, order and limit, plain-text queries, saved queries and global search with FireAdmin.">
+<meta property="og:url" content="https://smartrixlabs.github.io/fireadmin/guides/firestore-query-builder-mobile.html"><meta property="og:image" content="https://smartrixlabs.github.io/fireadmin/shot-1.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Query Firestore on Mobile: Query Builder and Quick Search","description":"How to run Firestore queries from your phone: filters, operators, order and limit, plain-text queries, saved queries and global search with FireAdmin.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://smartrixlabs.github.io/fireadmin/shot-1.png","author":{"@type":"Organization","name":"Smartrix Labs","url":"https://github.com/smartrixlabs"},"publisher":{"@type":"Organization","name":"Smartrix Labs"},"mainEntityOfPage":"https://smartrixlabs.github.io/fireadmin/guides/firestore-query-builder-mobile.html","about":{"@type":"SoftwareApplication","name":"FireAdmin","operatingSystem":"Android","url":"https://play.google.com/store/apps/details?id=com.firestoremanager.app"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FireAdmin","item":"https://smartrixlabs.github.io/fireadmin/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartrixlabs.github.io/fireadmin/guides/"},{"@type":"ListItem","position":3,"name":"Query Firestore on Mobile: Query Builder and Quick Search","item":"https://smartrixlabs.github.io/fireadmin/guides/firestore-query-builder-mobile.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I save queries in FireAdmin?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can save queries and group them in folders, and there are templates for common operations."}},{"@type":"Question","name":"Which filter operators are supported?","acceptedAnswer":{"@type":"Answer","text":"Equals, not equals, greater than, greater than or equal, less than, less than or equal, array contains, array contains any, and where in. You can also order results and set a limit."}},{"@type":"Question","name":"Can I search every collection at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Global search looks for a value across all collections, with contains, exact, starts with and ends with matching."}},{"@type":"Question","name":"Do queries cost money?","acceptedAnswer":{"@type":"Answer","text":"Firestore bills reads, and each document returned by a query is a read. Use limits and check the Firebase pricing page for current free allowances."}}]}]</script>
+<style>:root{--bg:#0b1220;--card:#121b2e;--text:#e8edf7;--muted:#9fb0cc;--accent:#ffa000;--line:#22304d}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+nav.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:18px 0 10px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+h2{font-size:25px;margin:36px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.cta{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:26px 0}
+.cta img{width:56px;height:56px;border-radius:14px}.cta p{margin:0;flex:1}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:#0b1220;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}pre{background:var(--card);padding:14px;border-radius:10px;overflow:auto}
+ul.rel{padding-left:20px}ul.rel li{margin:8px 0}.list a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--text)}
+.list a.card b{color:var(--accent);font-size:19px}.list a.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.cta{flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../">FireAdmin</a> › <a href="./">Guides</a></nav>
+<article>
+<h1>Query Firestore on Mobile: Query Builder and Quick Search</h1>
+<div class="meta">By Smartrix Labs · 2026-12-06 · 4 min read</div>
+<div class="cta"><img src="../icon.png" alt="FireAdmin icon"><p><b>FireAdmin</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">Get FireAdmin</a></div>
+<p>Most Firestore problems start with a question. Which orders are still pending? Which users signed up this week? Which documents have a missing field? On a laptop you would write code or click through the console. On your phone, you want an answer in a few taps.</p>
+<p>This guide walks through querying Firestore from Android using <a href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">FireAdmin</a>, a free app on Google Play. It covers the visual query builder, short text queries, saved queries, and searching across collections. FireAdmin is an independent app by Smartrix Labs and is not affiliated with Google or Firebase.</p>
+
+<h2>How Firestore queries work (the short version)</h2>
+<p>A Firestore query looks at one collection and returns the documents that match your filters. You can add a sort order and a limit. Unlike SQL, Firestore does not join tables, and it only supports certain combinations of filters.</p>
+<p>The operators FireAdmin supports match the common Firestore ones:</p>
+<table>
+<tr><th>Operator</th><th>Use it to find</th></tr>
+<tr><td><code>==</code> / <code>!=</code></td><td>Exact matches or everything except a value</td></tr>
+<tr><td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td><td>Numbers and dates in a range</td></tr>
+<tr><td>Array contains</td><td>Documents whose array field holds one value</td></tr>
+<tr><td>Array contains any</td><td>Documents whose array holds any of several values</td></tr>
+<tr><td>Where in</td><td>Documents whose field equals any of a list of values</td></tr>
+</table>
+<p>You can also order results ascending or descending and set a limit, which is a good idea on large collections so you do not load more than you need.</p>
+
+<h2>Method 1: the visual query builder</h2>
+<ol>
+<li>Open <a href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">FireAdmin</a> and choose your project.</li>
+<li>Go to the Query area and enter the collection name.</li>
+<li>Tap to add a filter. Pick the field, the operator and the value.</li>
+<li>Add more filters if you need them.</li>
+<li>Optionally set Order By and a Limit.</li>
+<li>Run the query and read the results as a list. Tap a result to open the document.</li>
+</ol>
+<p>The builder is the safest choice when you are tired or in a hurry, because you pick from menus rather than typing syntax.</p>
+
+<h2>Method 2: type a short text query</h2>
+<p>If you know what you want, you can type a plain-text query instead. FireAdmin understands short forms like these:</p>
+<ul>
+<li><code>age &gt; 25</code></li>
+<li><code>status = active</code></li>
+<li><code>price &lt; 100 order by name limit 10</code></li>
+<li><code>createdAt &gt; 2024-01-01 order by date desc</code></li>
+</ul>
+<p>This is faster than the builder once you are used to it, and it is easy to tweak: change one number and run it again.</p>
+
+<h2>Save the queries you use again</h2>
+<p>If you check the same thing every week, such as pending orders or unverified accounts, save the query. FireAdmin lets you keep saved queries and organise them into folders, for example Production, Development and Testing. There are also prebuilt query templates for common jobs.</p>
+<p>A tip: name saved queries by what they answer, such as "Orders pending over 3 days", not by the collection name. Six months from now, you will thank yourself.</p>
+
+<h2>Search when you do not know the collection</h2>
+<p>Sometimes you have a value but no idea where it lives: an email address, an order number, a name. Global search looks for a value across all your collections. You can choose the match type: contains, exact, starts with or ends with. Start with "exact" for IDs and emails, and "contains" for names.</p>
+<p>Global search reads documents to look for matches, so on a very large database it can use many reads. Reads are billed by Firestore, so on big projects prefer a targeted query on a known collection when you can.</p>
+
+<h2>Common reasons a query returns nothing</h2>
+<ul>
+<li><strong>Wrong type.</strong> Searching for <code>25</code> will not match a field that holds the text <code>"25"</code>.</li>
+<li><strong>Wrong collection or project.</strong> Check the project name and the exact collection spelling. Names are case sensitive.</li>
+<li><strong>Missing index.</strong> Some combinations of filters and sort orders need a composite index in Firestore. If a query needs one, Firestore reports it, and you can create the index in your project.</li>
+<li><strong>Field absent.</strong> Documents that do not contain the field will not match a filter on it.</li>
+</ul>
+
+<h2>Keep an eye on costs when you query</h2>
+<p>Each document a query returns counts as a read in Firestore billing. A query with no limit against a huge collection can read a lot of documents. Use filters and limits, and check the current allowances on the Firebase pricing page rather than guessing. FireAdmin also has a usage dashboard that shows reads, writes and deletes over time, so you can see the effect of your own checking.</p>
+<p>You can <a href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">get FireAdmin on Google Play</a> and try these queries on a staging project first.</p>
+
+<h2>FAQ</h2>
+<h3>Can I save queries in FireAdmin?</h3>
+<p>Yes. You can save queries and group them in folders, and there are templates for common operations.</p>
+<h3>Which filter operators are supported?</h3>
+<p>Equals, not equals, greater than, greater than or equal, less than, less than or equal, array contains, array contains any, and where in. You can also order results and set a limit.</p>
+<h3>Can I search every collection at once?</h3>
+<p>Yes. Global search looks for a value across all collections, with contains, exact, starts with and ends with matching.</p>
+<h3>Do queries cost money?</h3>
+<p>Firestore bills reads, and each document returned by a query is a read. Use limits and check the Firebase pricing page for current free allowances.</p>
+<div class="cta"><img src="../icon.png" alt="FireAdmin icon"><p><b>FireAdmin</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">Get FireAdmin</a></div>
+</article>
+<section><h2>More FireAdmin guides</h2><ul class="rel"><li><a href="avoid-surprise-firebase-bills.html">How to Avoid Surprise Firebase Bills: Budgets and Usage Checks</a></li><li><a href="export-firestore-json-csv-excel.html">Export and Back Up Firestore Data to JSON, CSV or Excel</a></li><li><a href="firebase-storage-files-on-android.html">Manage Firebase Storage Files from Your Android Phone</a></li><li><a href="manage-firestore-from-android.html">How to Manage Firestore from an Android Phone (Free Guide)</a></li></ul><p><a href="../">FireAdmin home</a></p></section>
+</div>
+<footer class="wrap">Made by <a href="https://github.com/smartrixlabs">Smartrix Labs</a> · <a href="https://smartrixlabs.github.io/appmint/">AppMint</a> · <a href="https://smartrixlabs.github.io/free-html-to-apk/">Free HTML to APK</a> · <a href="https://smartrixlabs.github.io/fireadmin/">FireAdmin</a> · <a href="https://smartrixlabs.github.io/pooldrive/">PoolDrive</a></footer>
+</body>
+</html>

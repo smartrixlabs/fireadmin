@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Manage Firestore from an Android Phone (Free Guide)</title>
+<meta name="description" content="Learn how to browse, view, edit and delete Firestore collections and documents from an Android phone with FireAdmin. Step-by-step, no laptop needed.">
+<meta name="keywords" content="manage firestore from android, firestore android app, firebase admin app, edit firestore on phone, firestore console mobile, firestore document editor, firebase mobile admin">
+<link rel="canonical" href="https://smartrixlabs.github.io/fireadmin/guides/manage-firestore-from-android.html">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Manage Firestore from an Android Phone (Free Guide)"><meta property="og:description" content="Learn how to browse, view, edit and delete Firestore collections and documents from an Android phone with FireAdmin. Step-by-step, no laptop needed.">
+<meta property="og:url" content="https://smartrixlabs.github.io/fireadmin/guides/manage-firestore-from-android.html"><meta property="og:image" content="https://smartrixlabs.github.io/fireadmin/shot-1.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to Manage Firestore from an Android Phone (Free Guide)","description":"Learn how to browse, view, edit and delete Firestore collections and documents from an Android phone with FireAdmin. Step-by-step, no laptop needed.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://smartrixlabs.github.io/fireadmin/shot-1.png","author":{"@type":"Organization","name":"Smartrix Labs","url":"https://github.com/smartrixlabs"},"publisher":{"@type":"Organization","name":"Smartrix Labs"},"mainEntityOfPage":"https://smartrixlabs.github.io/fireadmin/guides/manage-firestore-from-android.html","about":{"@type":"SoftwareApplication","name":"FireAdmin","operatingSystem":"Android","url":"https://play.google.com/store/apps/details?id=com.firestoremanager.app"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FireAdmin","item":"https://smartrixlabs.github.io/fireadmin/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartrixlabs.github.io/fireadmin/guides/"},{"@type":"ListItem","position":3,"name":"How to Manage Firestore from an Android Phone (Free Guide)","item":"https://smartrixlabs.github.io/fireadmin/guides/manage-firestore-from-android.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is FireAdmin free?","acceptedAnswer":{"@type":"Answer","text":"Yes. FireAdmin is free on Google Play."}},{"@type":"Question","name":"Do I need to add config files to my Firebase project?","acceptedAnswer":{"@type":"Answer","text":"No. You sign in with your Google account, choose a project from the list, and start working. No setup files are needed in your project."}},{"@type":"Question","name":"Does my Firestore data pass through your servers?","acceptedAnswer":{"@type":"Answer","text":"No. FireAdmin talks to Google's APIs directly from your phone, and there are no FireAdmin servers in between."}},{"@type":"Question","name":"Is this an official Google app?","acceptedAnswer":{"@type":"Answer","text":"No. FireAdmin is an independent app by Smartrix Labs and is not affiliated with Google or Firebase."}}]}]</script>
+<style>:root{--bg:#0b1220;--card:#121b2e;--text:#e8edf7;--muted:#9fb0cc;--accent:#ffa000;--line:#22304d}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+nav.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:18px 0 10px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+h2{font-size:25px;margin:36px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.cta{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:26px 0}
+.cta img{width:56px;height:56px;border-radius:14px}.cta p{margin:0;flex:1}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:#0b1220;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}pre{background:var(--card);padding:14px;border-radius:10px;overflow:auto}
+ul.rel{padding-left:20px}ul.rel li{margin:8px 0}.list a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--text)}
+.list a.card b{color:var(--accent);font-size:19px}.list a.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.cta{flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../">FireAdmin</a> › <a href="./">Guides</a></nav>
+<article>
+<h1>How to Manage Firestore from an Android Phone (Free Guide)</h1>
+<div class="meta">By Smartrix Labs · 2026-12-06 · 4 min read</div>
+<div class="cta"><img src="../icon.png" alt="FireAdmin icon"><p><b>FireAdmin</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">Get FireAdmin</a></div>
+<p>You are away from your desk and a user reports a wrong value in your database. Or you just want to check that last night's data import worked. The Firebase console works in a mobile browser, but it is built for a wide screen and can be clumsy to use with a thumb. A dedicated Android app makes the same quick jobs easier.</p>
+<p>This guide shows how to manage Cloud Firestore from your phone with <a href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">FireAdmin</a>, a free app on Google Play (rated 4.4). You will sign in, pick a project, browse collections, and view, add, edit and delete documents. FireAdmin is an independent app by Smartrix Labs and is not affiliated with Google or Firebase.</p>
+
+<h2>What you need before you start</h2>
+<ul>
+<li>An Android phone.</li>
+<li>A Google account that already has access to the Firebase or Google Cloud project you want to manage.</li>
+<li>A project that already uses Cloud Firestore.</li>
+</ul>
+<p>There are no config files to download and no <code>google-services.json</code> to copy. FireAdmin signs in with your Google account and talks to Google's own APIs from your phone. It does not send your data through a FireAdmin server.</p>
+
+<h2>Step 1: Install and sign in</h2>
+<ol>
+<li>Install <a href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">FireAdmin from Google Play</a>.</li>
+<li>Open the app and sign in with the Google account that owns or can access your project.</li>
+<li>Approve the permissions Google asks for. The app can only do what your account is allowed to do in that project.</li>
+<li>Set up the app PIN when asked. FireAdmin requires a PIN, and you can add fingerprint or face unlock on top of it.</li>
+</ol>
+<p>The PIN matters because this app can edit live data. If someone picks up your unlocked phone, the PIN lock is an extra barrier before they reach your database.</p>
+
+<h2>Step 2: Pick a project</h2>
+<p>After sign-in, FireAdmin lists the projects your Google account can see. Choose the one you want. If you work with separate development, staging and production projects, you can switch between them from inside the app, so you do not need to sign out each time.</p>
+<p>A good habit: check the project name at the top before you change anything. Editing a document in the wrong project is the most common mobile admin mistake.</p>
+
+<h2>Step 3: Browse collections and documents</h2>
+<p>Open the collections area and you will see the top-level collections in your database. Tap a collection to see its documents. You can also open subcollections, which is where a lot of real-world data lives (for example, an <code>orders</code> collection with an <code>items</code> subcollection under each order).</p>
+<p>Tap a document to open it. FireAdmin shows the fields in a tree view and as raw JSON, and you can search inside the document for a field name. That is handy when a document has dozens of fields and you only care about one.</p>
+
+<h2>Step 4: Edit a document</h2>
+<ol>
+<li>Open the document you want to change.</li>
+<li>Tap the edit icon.</li>
+<li>Change the value, for example set <code>status</code> from <code>pending</code> to <code>shipped</code>.</li>
+<li>Save. The change is written to your live Firestore database.</li>
+</ol>
+<p>Keep field types in mind. A number saved as text, such as <code>"25"</code> instead of <code>25</code>, will not match numeric queries or sorting in your app. After a save, reopen the document and confirm the value looks the way you meant.</p>
+
+<h2>Step 5: Add and delete documents</h2>
+<p>To add a document, choose the add option inside a collection and enter the data as JSON. Decide on a document ID or let Firestore generate one. If you often create near-identical records, the Smart Duplicator tool can copy a document and auto-increment its ID, which saves retyping.</p>
+<p>To delete, use the delete icon on a document, or long-press to select several documents and delete them together. Deleting in Firestore is permanent unless you made a backup first, so read the confirmation carefully.</p>
+
+<h2>Safe habits for editing a live database from your phone</h2>
+<ul>
+<li><strong>Back up first.</strong> FireAdmin has backup and restore, and can export collections to JSON. Take a backup before any bulk change.</li>
+<li><strong>Test on a staging project.</strong> If you have one, try the edit there before touching production.</li>
+<li><strong>Compare before and after.</strong> The Data Diff tool puts two documents side by side so you can see exactly what differs.</li>
+<li><strong>Use the lock.</strong> Keep the PIN and biometric lock on, and do not hand your unlocked phone to anyone.</li>
+<li><strong>Remember your rules.</strong> Access depends on your Google account's permissions in the project, not on your app's security rules. Review who has access to your project from time to time.</li>
+</ul>
+
+<h2>When a phone is the right tool, and when it is not</h2>
+<p>A phone is great for quick checks, small fixes, and emergencies. It is a poor fit for large data migrations, which are better done with scripts on a computer where you can review the code. Use the app for the small, human-sized jobs: fix one record, check one value, look at what a user sees.</p>
+<p>If you are new to the app, the <a href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">Play listing</a> has screenshots of the main screens so you can see what to expect before installing.</p>
+
+<h2>FAQ</h2>
+<h3>Is FireAdmin free?</h3>
+<p>Yes. FireAdmin is free on Google Play.</p>
+<h3>Do I need to add config files to my Firebase project?</h3>
+<p>No. You sign in with your Google account, choose a project from the list, and start working. No setup files are needed in your project.</p>
+<h3>Does my Firestore data pass through your servers?</h3>
+<p>No. FireAdmin talks to Google's APIs directly from your phone, and there are no FireAdmin servers in between.</p>
+<h3>Is this an official Google app?</h3>
+<p>No. FireAdmin is an independent app by Smartrix Labs and is not affiliated with Google or Firebase.</p>
+<div class="cta"><img src="../icon.png" alt="FireAdmin icon"><p><b>FireAdmin</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.firestoremanager.app">Get FireAdmin</a></div>
+</article>
+<section><h2>More FireAdmin guides</h2><ul class="rel"><li><a href="avoid-surprise-firebase-bills.html">How to Avoid Surprise Firebase Bills: Budgets and Usage Checks</a></li><li><a href="export-firestore-json-csv-excel.html">Export and Back Up Firestore Data to JSON, CSV or Excel</a></li><li><a href="firebase-storage-files-on-android.html">Manage Firebase Storage Files from Your Android Phone</a></li><li><a href="firestore-query-builder-mobile.html">Query Firestore on Mobile: Query Builder and Quick Search</a></li></ul><p><a href="../">FireAdmin home</a></p></section>
+</div>
+<footer class="wrap">Made by <a href="https://github.com/smartrixlabs">Smartrix Labs</a> · <a href="https://smartrixlabs.github.io/appmint/">AppMint</a> · <a href="https://smartrixlabs.github.io/free-html-to-apk/">Free HTML to APK</a> · <a href="https://smartrixlabs.github.io/fireadmin/">FireAdmin</a> · <a href="https://smartrixlabs.github.io/pooldrive/">PoolDrive</a></footer>
+</body>
+</html>
